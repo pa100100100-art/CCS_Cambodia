@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ស្រាក្រឡុកកម្ពុជា - សាលាបង្រៀនធ្វើស្រាក្រឡុកអាជីព</title>
+    <!-- ប្រើប្រាស់ Tailwind CSS សម្រាប់រចនាបថ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // កំណត់ឱ្យ Tailwind ស្គាល់ Class សម្រាប់ Dark Mode
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    
+    <!-- ស្គ្រីបសម្រាប់ពិនិត្យមើលជម្រើសពណ៌ចាស់របស់អ្នកប្រើប្រាស់ពេលបើកទំព័រដំបូង -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <!-- បញ្ចូល Font ខ្មែរពី Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100 transition-colors duration-300">
+
+    <!-- របារម៉ឺនុយ (Navigation Bar) -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-bold text-amber-500 tracking-wider">ស្រាក្រឡុកកម្ពុជា</span>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#home" class="hover:text-amber-500 transition-colors">ទំព័រដើម</a>
+                    <a href="#about" class="hover:text-amber-500 transition-colors">អំពីយើង</a>
+                    <a href="#courses" class="hover:text-amber-500 transition-colors">វគ្គសិក្សា</a>
+                    <a href="#benefits" class="hover:text-amber-500 transition-colors">ចំណុចពិសេស</a>
+                    <a href="#contact" class="hover:text-amber-500 transition-colors">ទំនាក់ទំនង</a>
+                </nav>
+
+                <!-- ប៊ូតុងប្តូរ Light / Dark Mode -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors focus:outline-none" aria-label="Toggle Mode">
+                    <!-- រូបព្រះអាទិត្យ (បង្ហាញពេលស្ថិតក្នុង Dark Mode) -->
+                    <svg class="hidden dark:block h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <!-- រូបព្រះចន្ទ (បង្ហាញពេលស្ថិតក្នុង Light Mode) -->
+                    <svg class="block dark:hidden h-5 w-5 text-stone-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ផ្នែកខាងដើម (Hero Section) - រក្សាស្ទាយងងឹតស្រស់ស្អាតដើម្បីភាពទាក់ទាញនៃរូបភាពបារ -->
+    <section id="home" class="relative bg-cover bg-center h-[85vh] flex items-center justify-center text-center px-4" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1950&q=80');">
+        <div class="max-w-3xl space-y-6">
+            <span class="text-amber-500 font-semibold tracking-widest text-sm uppercase">សិល្បៈនៃការបង្កើតភេសជ្ជៈ</span>
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight text-white">ស្វាគមន៍មកកាន់ <br><span class="text-amber-500">ស្រាក្រឡុកកម្ពុជា</span></h1>
+            <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed">
+                រៀនសិល្បៈនៃការផ្សំ និងក្រឡុកភេសជ្ជៈពីគ្រូជំនាញដែលមានបទពិសោធន៍ ដើម្បីក្លាយជា Bartender អាជីព ឬបើកអាជីវកម្មផ្ទាល់ខ្លួន។
+            </p>
+            <div class="pt-4">
+                <a href="#courses" class="bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold px-8 py-3.5 rounded-md transition-all inline-block shadow-lg hover:shadow-amber-500/20">
+                    ស្វែងរកវគ្គសិក្សា
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- អំពីយើង (About Section) -->
+    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-3xl font-bold text-amber-500 border-l-4 border-amber-500 pl-4">អំពីសាលារបស់យើង</h2>
+                <p class="text-stone-600 dark:text-stone-300 leading-relaxed">
+                    «ស្រាក្រឡុកកម្ពុជា» គឺជាគ្រឹះស្ថានបណ្តុះបណ្តាលឈានមុខគេមួយក្នុងការបង្រៀនជំនាញឆ្នៃប្រឌិត និងក្រឡុកស្រា (Mixology & Bartending) នៅក្នុងប្រទេសកម្ពុជា។ យើងបង្កើតឡើងក្នុងគោលបំណងលើកកម្ពស់វិស័យបដិសណ្ឋារកិច្ច និងផ្តល់ឱកាសការងារដល់យុវជនខ្មែរ។
+                </p>
+                <p class="text-stone-600 dark:text-stone-300 leading-relaxed">
+                    កម្មវិធីសិក្សារបស់យើងត្រូវបានរចនាឡើងយ៉ាងម៉ត់ចត់ រួមបញ្ចូលទាំងទ្រឹស្តី និងការអនុវត្តផ្ទាល់ជាមួយគ្រឿងផ្សំ និងឧបករណ៍ទំនើបៗ ស្របតាមស្តង់ដារអន្តរជាតិ។
+                </p>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-orange-600 rounded-lg blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                <img class="relative rounded-lg shadow-xl w-full h-80 object-cover" src="https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&w=800&q=80" alt="Cocktail making class">
+            </div>
+        </div>
+    </section>
+
+    <!-- វគ្គសិក្សា (Courses Section) -->
+    <section id="courses" class="py-20 bg-stone-100 dark:bg-stone-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-amber-500 mb-4">វគ្គសិក្សាពេញនិយម</h2>
+                <p class="text-stone-600 dark:text-stone-400">ជ្រើសរើសវគ្គសិក្សាដែលសមស្របទៅនឹងតម្រូវការ និងគោលដៅរបស់អ្នក</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- វគ្គសិក្សា ១ -->
+                <div class="bg-white dark:bg-stone-900 rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 hover:border-amber-500/50 dark:hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full shadow-sm dark:shadow-none">
+                    <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=500&q=80" alt="Basic Course">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-stone-800 dark:text-white">វគ្គសិក្សាមូលដ្ឋានគ្រឹះ (Basic Course)</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 leading-relaxed">សម្រាប់អ្នកទើបចាប់ផ្តើមដំបូង រៀនពីប្រភេទស្រា មូលដ្ឋាននៃការក្រឡុក និងរូបមន្តល្បីៗជាង ២០ ប្រភេទ។</p>
+                        </div>
+                        <div class="mt-4 border-t border-stone-100 dark:border-stone-850 pt-4 flex justify-between items-center">
+                            <span class="text-amber-500 font-bold">$150 / វគ្គ</span>
+                            <span class="text-xs text-stone-500 dark:text-stone-500">រយៈពេល៖ ៤ សប្តាហ៍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- វគ្គសិក្សា ២ -->
+                <div class="bg-white dark:bg-stone-900 rounded-lg overflow-hidden border border-amber-500/50 dark:border-amber-500/50 hover:border-amber-500 transition-all duration-300 flex flex-col h-full relative shadow-sm dark:shadow-none">
+                    <div class="absolute top-3 right-3 bg-amber-500 text-stone-950 text-xs font-bold px-2.5 py-1 rounded">លក់ដាច់ជាងគេ</div>
+                    <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=500&q=80" alt="Professional Course">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-stone-800 dark:text-white">វគ្គសិក្សាអាជីព (Professional Bartender)</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 leading-relaxed">រៀនបច្ចេកទេសជាន់ខ្ពស់ ការឆ្នៃប្រឌិតរូបមន្តផ្ទាល់ខ្លួន ការគ្រប់គ្រងស្តុក និងការរៀបចំបារបែបអាជីព។</p>
+                        </div>
+                        <div class="mt-4 border-t border-stone-100 dark:border-stone-850 pt-4 flex justify-between items-center">
+                            <span class="text-amber-500 font-bold">$280 / វគ្គ</span>
+                            <span class="text-xs text-stone-500 dark:text-stone-500">រយៈពេល៖ ៨ សប្តាហ៍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- វគ្គសិក្សា ៣ -->
+                <div class="bg-white dark:bg-stone-900 rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 hover:border-amber-500/50 dark:hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full shadow-sm dark:shadow-none">
+                    <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=500&q=80" alt="Flair Bartending">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-stone-800 dark:text-white">សិល្បៈសម្តែងក្រឡុក (Flair Bartending)</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm mb-4 leading-relaxed">វគ្គសិក្សាពិសេសផ្តោតលើការសម្តែង ក្បាច់ក្រឡុក ដប និងកែវ ដើម្បីបង្កើតភាពទាក់ទាញដល់អតិថិជន។</p>
+                        </div>
+                        <div class="mt-4 border-t border-stone-100 dark:border-stone-850 pt-4 flex justify-between items-center">
+                            <span class="text-amber-500 font-bold">$180 / វគ្គ</span>
+                            <span class="text-xs text-stone-500 dark:text-stone-500">រយៈពេល៖ ៦ សប្តាហ៍</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ចំណុចពិសេស (Benefits Section) -->
+    <section id="benefits" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-amber-500 mb-4">ហេតុអ្វីជ្រើសរើសយើង?</h2>
+            <p class="text-stone-600 dark:text-stone-400">យើងផ្តល់ជូននូវបរិយាកាសសិក្សាដ៏ល្អបំផុតសម្រាប់សិស្សគ្រប់រូប</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6 bg-white dark:bg-stone-950 rounded-lg border border-stone-200 dark:border-stone-800 shadow-sm dark:shadow-none">
+                <div class="text-amber-500 text-4xl mb-4">🏆</div>
+                <h3 class="text-lg font-bold mb-2">គ្រូឧទ្ទេសមានបទពិសោធន៍</h3>
+                <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">រៀនផ្ទាល់ជាមួយ Bartender អាជីពដែលមានបទពិសោធន៍ការងារនៅក្នុងសណ្ឋាគារ និងបារល្បីៗជាច្រើនឆ្នាំ។</p>
+            </div>
+            <div class="p-6 bg-white dark:bg-stone-950 rounded-lg border border-stone-200 dark:border-stone-800 shadow-sm dark:shadow-none">
+                <div class="text-amber-500 text-4xl mb-4">🍹</div>
+                <h3 class="text-lg font-bold mb-2">ការអនុវត្តផ្ទាល់ ៨០%</h3>
+                <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">យើងសង្កត់ធ្ងន់លើការអនុវត្តជាក់ស្តែង ដើម្បីធានាថាសិស្សគ្រប់រូបមានភាពស្ទាត់ជំនាញបន្ទាប់ពីបញ្ចប់ការសិក្សា។</p>
+            </div>
+            <div class="p-6 bg-white dark:bg-stone-950 rounded-lg border border-stone-200 dark:border-stone-800 shadow-sm dark:shadow-none">
+                <div class="text-amber-500 text-4xl mb-4">📜</div>
+                <h3 class="text-lg font-bold mb-2">វិញ្ញាបនបត្របញ្ជាក់ការសិក្សា</h3>
+                <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">ទទួលបានវិញ្ញាបនបត្របញ្ជាក់ការសិក្សាដែលទទួលស្គាល់ និងជួយសម្រួលដល់ការរកការងារធ្វើបានយ៉ាងងាយស្រួល។</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ទំនាក់ទំនង (Contact Section) -->
+    <section id="contact" class="py-20 bg-stone-100 dark:bg-stone-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-amber-500 mb-4">ទំនាក់ទំនងមកយើង</h2>
+                <p class="text-stone-600 dark:text-stone-400">ទំនាក់ទំនងមកយើងសម្រាប់ព័ត៌មានបន្ថែម ឬការចុះឈ្មោះចូលរៀន</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- ព័ត៌មានទំនាក់ទំនង -->
+                <div class="space-y-8">
+                    <h3 class="text-xl font-bold text-stone-800 dark:text-white">ការិយាល័យកណ្តាល</h3>
+                    <div class="space-y-4 text-stone-600 dark:text-stone-300">
+                        <p class="flex items-center space-x-3">
+                            <span class="text-amber-500">📍</span>
+                            <span>ផ្ទះលេខ ១២៣, ផ្លូវឧកញ៉ាទេពផន, ភ្នំពេញ, ប្រទេសកម្ពុជា</span>
+                        </p>
+                        <p class="flex items-center space-x-3">
+                            <span class="text-amber-500">📞</span>
+                            <span>+855 (0) 12 345 678 / +855 (0) 98 765 432</span>
+                        </p>
+                        <p class="flex items-center space-x-3">
+                            <span class="text-amber-500">✉️</span>
+                            <span>info@cocktailcambodia.com</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ទម្រង់បែបបទទំនាក់ទំនង -->
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-stone-500 dark:text-stone-400 mb-1">ឈ្មោះពេញ</label>
+                        <input type="text" class="w-full bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 rounded px-4 py-2.5 text-stone-800 dark:text-white focus:outline-none focus:border-amber-500" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-stone-500 dark:text-stone-400 mb-1">លេខទូរស័ព្ទ</label>
+                        <input type="tel" class="w-full bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 rounded px-4 py-2.5 text-stone-800 dark:text-white focus:outline-none focus:border-amber-500" placeholder="បញ្ចូលលេខទូរស័ព្ទ">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-stone-500 dark:text-stone-400 mb-1">សាររបស់អ្នក</label>
+                        <textarea rows="4" class="w-full bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 rounded px-4 py-2.5 text-stone-800 dark:text-white focus:outline-none focus:border-amber-500" placeholder="សួរសំណួររបស់អ្នកនៅទីនេះ..."></textarea>
+                    </div>
+                    <button type="button" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-950 font-semibold py-2.5 rounded transition-colors">
+                        ផ្ញើសារសាកសួរ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ផ្នែកខាងក្រោមបង្អស់ (Footer) -->
+    <footer class="bg-white dark:bg-stone-950 border-t border-stone-200 dark:border-stone-900 py-8 text-center text-sm text-stone-500 transition-colors duration-300">
+        <p>&copy; 2026 ស្រាក្រឡុកកម្ពុជា. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- JavaScript សម្រាប់ដំណើរការការប្តូរ Dark / Light Mode -->
+    <script>
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+</body>
+</html>
